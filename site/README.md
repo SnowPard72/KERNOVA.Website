@@ -3,20 +3,20 @@
 Pagina statica del progetto **KERNØVA**: un server per agenti AI di programmazione, portato da Node.js a C11 con CUDA. Racconta lo stato reale dello sviluppo: binari, stazioni del porting, architettura di oggi, hardware, misure M7 contro KERNØVA, tavole e diario. Solo numeri misurati.
 
 ## Avvio
-Doppio clic su `ARCHITETTURA/15-KERNOVA.VIDEO.PREVIEW/KERNOVA-AVVIA-SITO.cmd`: serve la radice del mirror `D:\GIT\kernova` su `http://127.0.0.1:8080/site/` (sola lettura, Python della toolchain del client). Il sito si aggiorna quando il mirror si allinea dopo il push.
+Doppio clic su `ARCHITETTURA/50-PRESENTAZIONE/KERNOVA.VIDEO.PREVIEW/KERNOVA-AVVIA-SITO.cmd`: serve la radice del mirror `D:\GIT\kernova` su `http://127.0.0.1:8080/site/` (sola lettura, Python della toolchain del client). Il sito si aggiorna quando il mirror si allinea dopo il push.
 
 **Dalla tailnet (owner 25/11, per vederlo dal cellulare):** `tailscale serve --bg --tcp 8080 tcp://127.0.0.1:8080` inoltra la porta 8080 della tailnet al server locale. Indirizzo: `http://acquarius-m7.tail154cd1.ts.net:8080/site/`. Solo tailnet, mai Funnel: il sito resta fuori da internet. Il server Python resta su loopback; la regola di Tailscale sopravvive ai riavvii, ma la pagina risponde solo se il server del sito è avviato. Spegnere: `tailscale serve --tcp=8080 off`. Attenzione: l'inoltro mostra tutta la radice del mirror, non solo `site/`, perché la pagina legge tavole, video e documenti da `ARCHITETTURA` e dalla KB.
 
 ## Apertura con il video
-- Il video è `ARCHITETTURA/15-KERNOVA.VIDEO.PREVIEW/KERNOVA_1440p_PLASMA_SEI_SCARICHE_MENO_ACUTE_PROVA.mp4` (1440p, muto, in loop; dal 24/11 sostituisce `KERNOVA_1440p_risucchio_cosmico_finale.mp4`), letto con un percorso relativo dalla radice del repository.
+- Il video è `ARCHITETTURA/50-PRESENTAZIONE/KERNOVA.VIDEO.PREVIEW/KERNOVA_1440p_PLASMA_SEI_SCARICHE_MENO_ACUTE_PROVA.mp4` (1440p, muto, in loop; dal 24/11 sostituisce `KERNOVA_1440p_risucchio_cosmico_finale.mp4`), letto con un percorso relativo dalla radice del repository.
 - Il video porta già la scritta KERNØVA: mentre gira, il titolo della pagina si nasconde (resta per i lettori di schermo) e il testo sta in basso; sugli schermi stretti, dove il video taglia la scritta, il titolo torna visibile.
 - **La fotografia del leopardo delle nevi resta:** `assets/snow-leopard-hero.webp` è l'immagine di attesa del video e la riserva quando il video non parte o quando il sistema chiede meno movimento. Il file non è modificato (vedi `HERO-VISUAL-CONTRACT.md`).
 
 ## Contenuti e fonti
-- Stazioni e binari: `ARCHITETTURA/01-VISIONE-REQUISITI/KERNOVA-BINARI-PERCORSO.md`, KB della regia.
+- Stazioni e binari: `ARCHITETTURA/00-FONDAMENTI/KERNOVA-BINARI-PERCORSO.md`, KB della regia.
 - Architettura: `ARCHITETTURA/05`, `08`, `09`.
 - Misure: `ARCHITETTURA/16-CONFRONTO-NODE.JS-C11.CUDA/CONFRONTO-M7-KERNOVA.md`.
-- Tavole: `ARCHITETTURA/14-DIAGRAMMI` (immagini lette direttamente da lì).
+- Tavole: `ARCHITETTURA/50-PRESENTAZIONE/DIAGRAMMI` (immagini lette direttamente da lì).
 
 Niente inferenza locale, nessuna misura non dimostrata. Il sito non nomina il sistema legacy: parla del server di oggi in Node.js e dei moduli C11 che lo sostituiscono (owner 25/11). Nessun indirizzo o porta dei servizi nella pagina.
 
@@ -31,4 +31,4 @@ Niente inferenza locale, nessuna misura non dimostrata. Il sito non nomina il si
 
 - Nebulosa sotto il video (owner 24/11): `nova.js` viene da site3 (nebulosa Simeis 3-210 in particelle, colori distribuiti come la foto, rotazione 3D scorrendo). In cima si vede il video del leopardo; scorrendo il video sfuma e la nebulosa compare al suo posto, cresce fino al bordo destro e si gira. Sostituisce la Ø che esplodeva in nova (copia in git, commit f9c804f).
 
-- Video definito (owner 24/11): `KERNOVA_1440p_PLASMA_SEI_SCARICHE_DEFINITO.mp4` aggiunge al video nitido il dettaglio della foto originale del leopardo, allineata fotogramma per fotogramma (procedura in `ARCHITETTURA/15-KERNOVA.VIDEO.PREVIEW/strumenti`).
+- Video definito (owner 24/11): `KERNOVA_1440p_PLASMA_SEI_SCARICHE_DEFINITO.mp4` aggiunge al video nitido il dettaglio della foto originale del leopardo, allineata fotogramma per fotogramma (procedura in `ARCHITETTURA/50-PRESENTAZIONE/KERNOVA.VIDEO.PREVIEW/strumenti`).

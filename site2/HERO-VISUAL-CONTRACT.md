@@ -13,4 +13,4 @@ Use very slow photographic drift (34 seconds), diffuse glacial halo (38 seconds)
 If any animation is disliked, simply set `animation:none` on `.hero-art, .hero::before, .hero::after`. The original and the derivative stay unchanged.
 
 ## 23/11/2026 — il video
-L'owner ha chiesto il video al posto della fotografia ferma: prima `KERNOVA_1440p_risucchio_cosmico_finale.mp4`, dal 24/11 `ARCHITETTURA/15-KERNOVA.VIDEO.PREVIEW/KERNOVA_1440p_PLASMA_SEI_SCARICHE_MENO_ACUTE_PROVA.mp4`. La fotografia non è stata cancellata né modificata: `snow-leopard-hero.webp` resta come immagine di attesa (`poster`) e come riserva (video assente, errore, movimento ridotto).
+L'owner ha chiesto il video al posto della fotografia ferma: prima `KERNOVA_1440p_risucchio_cosmico_finale.mp4`, dal 24/11 `ARCHITETTURA/50-PRESENTAZIONE/KERNOVA.VIDEO.PREVIEW/KERNOVA_1440p_PLASMA_SEI_SCARICHE_MENO_ACUTE_PROVA.mp4`. La fotografia non è stata cancellata né modificata: `snow-leopard-hero.webp` resta come immagine di attesa (`poster`) e come riserva (video assente, errore, movimento ridotto).
