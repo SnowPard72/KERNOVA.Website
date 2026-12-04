@@ -2,7 +2,7 @@
 
 # Sito KERNØVA
 
-Pagina statica del progetto **KERNØVA**: il server di Acquarius M7 portato da Node.js a C11 con CUDA. Racconta lo stato reale dello sviluppo: binari, stazioni del porting, architettura di oggi, hardware, misure M7 contro KERNØVA, tavole e diario. Solo numeri misurati.
+Pagina statica del progetto **KERNØVA**: il server KERNOVA.C11.CUDA, portato da Node.js a C11 con CUDA. Racconta lo stato reale dello sviluppo: binari, stazioni del porting, architettura di oggi, hardware, misure M7 contro KERNØVA, tavole e diario. Solo numeri misurati.
 
 ## Avvio
 Doppio clic su `ARCHITETTURA/50-PRESENTAZIONE/KERNOVA.VIDEO.PREVIEW/KERNOVA-AVVIA-SITO.cmd`: serve la radice del mirror `D:\GIT\kernova` su `http://127.0.0.1:8080/site/` (sola lettura, Python della toolchain del client). Il sito si aggiorna quando il mirror si allinea dopo il push.
