@@ -1,7 +1,7 @@
 # Hero visual contract — original photograph, non-destructive iterations
 
 ## Approved original
-**M7CA-Snow-Leopard-FIRST-ORIGINAL.png** — the first high-altitude photographic image, 1672 × 941 px. The owner's exact original is stored in ChatGPT Library at `/M7CA-Visual-Assets/Snow-Leopard-FIRST-ORIGINAL.png` and as a separate downloadable file in the conversation. Do not crop, overwrite, restyle or regenerate that backup.
+**STUDIO-Snow-Leopard-FIRST-ORIGINAL.png** — the first high-altitude photographic image, 1672 × 941 px. The owner's exact original is stored in ChatGPT Library at `/STUDIO-Visual-Assets/Snow-Leopard-FIRST-ORIGINAL.png` and as a separate downloadable file in the conversation. Do not crop, overwrite, restyle or regenerate that backup.
 
 ## Site derivative
 `SITO/site/assets/snow-leopard-hero.webp` is an optimized, visually equivalent version for loading speed. It is the ONLY leopard image referenced by the landing page. The removed `snow-leopard.svg` must not be referenced or restored.

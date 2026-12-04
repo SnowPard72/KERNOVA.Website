@@ -3,7 +3,7 @@
 Reference for communication style: https://dwarfstar.sh/ — minimalist editorial organization, dark palette, technical documentation and benchmarks. Inspired by its information architecture, not a literal clone.
 
 ## Core identity
-Name: M7 CUDA Accelerator (M7CA).
+Name: M7 CUDA Accelerator (STUDIO).
 Hero tagline: **Sopravviviamo ai margini dell’esistenza…**
 English microline: An independent native research engine for C, CUDA, memory and storage.
 Hero motif: original snow leopard (Panthera uncia) facing an alpine frontier; austere, naturalistic and dark, icy gray-blue highlights, photographic or high-quality original illustration.
