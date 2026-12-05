@@ -707,3 +707,9 @@ header.site-header .brand:hover .brand-mark { color: var(--k-blue); }
   .star .story { margin-top: 0; }
   .hero--video:not(.no-video) .hero-inner.wrap { padding-top: 28px; }
 }
+
+/* 05/12/2026: le tavole si vedono per intero, senza ritaglio; la prima (architettura) occupa due colonne. */
+.gallery { align-items: start; }
+.gallery img { aspect-ratio: auto; height: auto; object-fit: contain; }
+.gallery a:first-child { grid-column: span 2; }
+@media (max-width: 640px) { .gallery a:first-child { grid-column: auto; } }

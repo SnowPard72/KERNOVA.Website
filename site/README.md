@@ -1,11 +1,11 @@
 # Sito KERNØVA
 
-Pagina statica del progetto **KERNØVA**: un server per agenti AI di programmazione, portato da Node.js a C11 con CUDA. Racconta lo stato reale dello sviluppo: binari, stazioni del porting, architettura di oggi, hardware, misure M7 contro KERNØVA, tavole e diario. Solo numeri misurati.
+Pagina statica del progetto **KERNØVA**: il server personale per programmare con gli agenti AI (guscio Node.js, motore C11 e CUDA, conversazioni sempre nella VRAM). Racconta l'architettura e lo stato vero («nel codice» / «da fare»): cos'è, stato, architettura, requisiti, misure, tavole e diario. Contenuti allineati al documento maestro `ARCHITETTURA/00-FONDAMENTI/KERNOVA-ARCHITETTURA.md` (1.2) e alla descrizione breve (05/12/2026). Solo numeri misurati.
 
 ## Avvio
 Doppio clic su `ARCHITETTURA/50-PRESENTAZIONE/KERNOVA.VIDEO.PREVIEW/KERNOVA-AVVIA-SITO.cmd`: serve la radice del mirror `D:\GIT\kernova` su `http://127.0.0.1:8080/site/` (sola lettura, Python della toolchain del client). Il sito si aggiorna quando il mirror si allinea dopo il push.
 
-**Dalla tailnet (owner 25/11, per vederlo dal cellulare):** `tailscale serve --bg --tcp 8080 tcp://127.0.0.1:8080` inoltra la porta 8080 della tailnet al server locale. Indirizzo: `http://acquarius-m7.tail154cd1.ts.net:8080/site/`. Solo tailnet, mai Funnel: il sito resta fuori da internet. Il server Python resta su loopback; la regola di Tailscale sopravvive ai riavvii, ma la pagina risponde solo se il server del sito è avviato. Spegnere: `tailscale serve --tcp=8080 off`. Attenzione: l'inoltro mostra tutta la radice del mirror, non solo `site/`, perché la pagina legge tavole, video e documenti da `ARCHITETTURA` e dalla KB.
+**Dal 05/12/2026** il sito si serve con un piccolo server Python in sola lettura (`0.0.0.0:8080`) che mappa solo `/site/` → `SITO/site` e `/ARCHITETTURA/` → immagini, video e i `.md` di `00-FONDAMENTI`. Nient'altro dell'albero è raggiungibile (né `GIT/` né `CANALI-OPERATORI`). Dalla tailnet: `http://<IP Tailscale del server>:8080/site/`. Il server non sopravvive a un riavvio del PC.
 
 ## Apertura con il video
 - Il video è `ARCHITETTURA/50-PRESENTAZIONE/KERNOVA.VIDEO.PREVIEW/KERNOVA_1440p_PLASMA_SEI_SCARICHE_MENO_ACUTE_PROVA.mp4` (1440p, muto, in loop; dal 24/11 sostituisce `KERNOVA_1440p_risucchio_cosmico_finale.mp4`), letto con un percorso relativo dalla radice del repository.
