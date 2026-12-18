@@ -713,3 +713,42 @@ header.site-header .brand:hover .brand-mark { color: var(--k-blue); }
 .gallery img { aspect-ratio: auto; height: auto; object-fit: contain; }
 .gallery a:first-child { grid-column: span 2; }
 @media (max-width: 640px) { .gallery a:first-child { grid-column: auto; } }
+
+/* ---- KERNØVA, 18/12/2026: Shadow Memory, the thought and its shadow ---- */
+.shadow .cast { font-size: clamp(40px, 5vw, 68px); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 14px; color: #f2f4fa;
+  text-shadow: 0 0 1px #9cebf055, 10px 10px 0 #9cebf014, 20px 20px 0 #9cebf00d, 30px 30px 0 #9cebf008; }
+.shadow .cast em { font-style: italic; font-family: Georgia, serif; font-weight: 400; color: #baf1f5; text-shadow: 0 0 28px #9cebf055, 12px 12px 0 #baf1f01a, 24px 24px 0 #baf1f00f; }
+.shadow .shadow-it { font: italic clamp(20px, 2vw, 28px)/1.3 Georgia, serif; color: #baf1f5 !important; margin: 0 0 30px; }
+.shadow .shadow-close { margin-top: 28px; padding-left: 16px; border-left: 2px solid #9cebf066; color: #f2f4fa !important; font-size: 18px; line-height: 1.55; }
+.shadow .shadow-name { margin: 0 0 8px; color: #d9dde7; font-size: 15px; line-height: 1.6; }
+.shadow .shadow-name strong { color: #fff; }
+.shadow .shadow-motto { margin: 0 0 26px; font: italic 17px/1.5 Georgia, serif; color: #baf1f5; }
+.shadow .facts { margin-bottom: 28px; }
+.shadow .cmp-wrap { margin: 0 0 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  .shadow .cast { animation: shadow-drift 9s ease-in-out infinite alternate; }
+}
+@keyframes shadow-drift {
+  from { text-shadow: 0 0 1px #9cebf055, 6px 6px 0 #9cebf014, 12px 12px 0 #9cebf00d, 18px 18px 0 #9cebf008; }
+  to   { text-shadow: 0 0 1px #9cebf055, 14px 14px 0 #9cebf01c, 28px 28px 0 #9cebf011, 42px 42px 0 #9cebf00a; }
+}
+#adattivo .quiet { margin-top: 24px; }
+.poster { margin: 0 0 30px; }
+.poster img { display: block; width: 100%; height: auto; max-width: 520px; margin: 0 auto; border-radius: 18px; border: 1px solid rgba(159,235,241,.25); box-shadow: 0 30px 60px -36px rgba(0,0,0,.9); }
+.poster figcaption { margin-top: 10px; text-align: center; font: italic 15px/1.4 Georgia, serif; color: #baf1f5; }
+.overview .wrap.grid > * { min-width: 0; }
+@media (max-width: 850px) {
+  .shadow .cast { text-shadow: 0 0 1px #9cebf055, 5px 5px 0 #9cebf014, 10px 10px 0 #9cebf00d; animation: none; }
+  .shadow .cast em { text-shadow: 0 0 22px #9cebf055, 6px 6px 0 #baf1f01a; }
+}
+/* 18/12/2026: nove voci nel menu, il menu a tendina parte prima */
+@media (max-width: 1180px) {
+  .main-nav, .actions .cta { display: none; }
+  .burger { display: block; }
+  .mobile-nav:not([hidden]) { display: block; position: absolute; left: 0; right: 0; top: 72px; background: #0a1826f7; border-bottom: 1px solid #15182e; padding: 14px 0 20px; backdrop-filter: blur(12px); }
+  .mobile-nav nav { display: grid; gap: 2px; }
+  .mobile-nav a { display: flex; align-items: center; gap: 14px; padding: 10px 0; font-size: 15px; color: #e1e7f4; text-decoration: none; }
+  .mobile-nav .orb { width: 34px; height: 34px; }
+  .mobile-nav .orb .icon { width: 16px; height: 16px; }
+  .mobile-nav .mobile-cta { margin-top: 10px; justify-content: center; }
+}
