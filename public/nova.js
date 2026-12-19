@@ -205,7 +205,7 @@
     let progress = 0;
     const upright = matchMedia("(max-width: 899px) and (orientation: portrait)");
     const onScroll = () => {
-      const r = star.getBoundingClientRect(), span = Math.max(1, r.height - innerHeight) + 80;
+      const r = (star.querySelector(".story") || star).getBoundingClientRect(), span = Math.max(1, r.height - innerHeight) + 80;
       progress = Math.min(1, Math.max(0, (80 - r.top) / span));
       if (titleO) titleO.style.opacity = (1 - sm(.0, .03, progress)).toFixed(3);
       // site 1 (owner 24/11): the leopard video on top; scrolling, the video fades and the nebula takes its place

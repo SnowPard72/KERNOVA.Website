@@ -29,7 +29,7 @@ make();addEventListener('resize',make);requestAnimationFrame(draw)})();
 
 // While the story scrolls over the pinned stage, the video slowly grows and brightens (ds4's nova changes too).
 (()=>{const s=document.querySelector('.hero.star'),v=s&&s.querySelector('.hero-video');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const on=()=>{const r=s.getBoundingClientRect(),span=Math.max(1,r.height-innerHeight),p=Math.min(1,Math.max(0,-r.top/span));
+const on=()=>{const r=(s.querySelector(".story")||s).getBoundingClientRect(),span=Math.max(1,r.height-innerHeight),p=Math.min(1,Math.max(0,-r.top/span));
 v.style.setProperty('--zoom',(1+.14*p).toFixed(4));v.style.setProperty('--glow',(1+.12*Math.sin(p*Math.PI)).toFixed(4))};
 addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on()})();
 
@@ -37,5 +37,5 @@ addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on()}
 // Same run and same curve as the cross-fade in nova.js (3% to 26%, owner 19/12: it starts a moment after the first scroll). With no video (reduced motion, or it cannot play) the stars are always visible.
 (()=>{const s=document.querySelector('.hero.star');if(!s)return;
 const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
-const on=()=>{const r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,(80-r.top)/(Math.max(1,r.height-innerHeight)+80)));s.style.setProperty('--skyo',sm(.03,.26,p).toFixed(3))};
+const on=()=>{const r=(s.querySelector(".story")||s).getBoundingClientRect(),p=Math.min(1,Math.max(0,(80-r.top)/(Math.max(1,r.height-innerHeight)+80)));s.style.setProperty('--skyo',sm(.03,.26,p).toFixed(3))};
 addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on()})();
