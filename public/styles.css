@@ -776,3 +776,15 @@ header.site-header .brand:hover .brand-mark { color: var(--k-blue); }
   #shadow .shadow-top .poster--shadow { max-width: 420px; }
   #shadow .shadow-side { max-width: none; }
 }
+
+/* 19/12/2026 (2): poster alto quanto il testo accanto. Tutto in unità --u (1vw, al massimo 15px), così il rapporto resta uguale a ogni larghezza. */
+@media (min-width: 901px) {
+  #shadow .shadow-top { --u: min(1vw, 15px); grid-template-columns: calc(var(--u) * 25) minmax(0, 1fr); gap: calc(var(--u) * 2.4); max-width: calc(var(--u) * 66); align-items: stretch; }
+  #shadow .shadow-top .poster--shadow { margin: 0; height: 100%; }
+  #shadow .shadow-top .poster--shadow img { height: 100%; width: 100%; max-width: none; object-fit: cover; }
+  #shadow .shadow-top .words .label { margin-bottom: calc(var(--u) * 1.1); }
+  #shadow .cast { font-size: calc(var(--u) * 3.3); margin-bottom: calc(var(--u) * .6); }
+  #shadow .shadow-it { font-size: calc(var(--u) * 1.5); margin-bottom: calc(var(--u) * 1.2); }
+  #shadow .shadow-top .words p { font-size: calc(var(--u) * 1.2); line-height: 1.5; margin: 0 0 calc(var(--u) * .8); }
+  #shadow .shadow-top .shadow-close { font-size: calc(var(--u) * 1.35); margin-top: calc(var(--u) * 1); padding-left: calc(var(--u) * 1); }
+}
