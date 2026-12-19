@@ -202,11 +202,11 @@
     const resize = () => { pr = Math.min(window.devicePixelRatio || 1, 2.5); /* full screen resolution, no resampling blur */ w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = Math.round(w * pr); canvas.height = Math.round(h * pr); gl.viewport(0, 0, canvas.width, canvas.height); };
     const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-    let progress = 0;
+    let progress = 0, beyond = 0;   // beyond: pixels scrolled past the end of the story (owner 19/12: the nebula keeps turning under the next sections)
     const upright = matchMedia("(max-width: 899px) and (orientation: portrait)");
     const onScroll = () => {
       const r = (star.querySelector(".story") || star).getBoundingClientRect(), span = Math.max(1, r.height - innerHeight) + 80;
-      progress = Math.min(1, Math.max(0, (80 - r.top) / span));
+      progress = Math.min(1, Math.max(0, (80 - r.top) / span)); beyond = Math.max(0, innerHeight - r.bottom);
       if (titleO) titleO.style.opacity = (1 - sm(.0, .03, progress)).toFixed(3);
       // site 1 (owner 24/11): the leopard video on top; scrolling, the video fades and the nebula takes its place
       if (video) { const o = 1 - sm(.03, .26, progress); video.style.opacity = o.toFixed(3); video.volume = o; const sb = document.querySelector(".sound-toggle"); if (sb) sb.hidden = o < .05; }   /* cross-fade from 30% to 56% of the run, slower and earlier (owner 24/11); the sound fades with the picture */
@@ -247,7 +247,7 @@
       const turn = sm(.03, 1, progress);   // turns as soon as the galaxy appears, as in site2
       gl.uniform1f(U.uNebAlpha, sm(.03, .26, progress));
       gl.uniform1f(U.uTilt, turn * .62);     // about 35 degrees forward (slower turn, owner 24/11)
-      gl.uniform1f(U.uTurn, turn * -.5);     // and about 30 degrees sideways
+      gl.uniform1f(U.uTurn, turn * -.5 - beyond / 1400 * .5);     // and about 30 degrees sideways
       gl.uniform2f(U.uShift, sx, sy);
       gl.drawArrays(gl.POINTS, 0, N);
       raf = requestAnimationFrame(draw);

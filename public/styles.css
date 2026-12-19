@@ -758,3 +758,21 @@ header.site-header .brand:hover .brand-mark { color: var(--k-blue); }
 .poster--shadow { margin: 34px 0 0; }
 .poster--shadow img { margin: 0; max-width: 480px; }
 .poster--shadow figcaption { text-align: left; }
+
+/* 19/12/2026: la sezione Shadow sta in coda alla hero, sul margine sinistro e a fondo trasparente; a destra la nebulosa continua a ruotare.
+   Poster accanto al testo (a sinistra), il resto del blocco sotto, tutto nella metà sinistra dello schermo. */
+#shadow { position: relative; }
+#shadow .wrap.grid { display: block; max-width: none; margin: 0; padding: 46px clamp(20px, 4.5vw, 80px) 70px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+#shadow .shadow-top { display: grid; grid-template-columns: clamp(200px, 20vw, 300px) minmax(0, 1fr); gap: clamp(20px, 2.6vw, 38px); align-items: start; max-width: min(64vw, 940px); }
+#shadow .shadow-top .poster--shadow { margin: 6px 0 0; }
+#shadow .shadow-top .poster--shadow img { max-width: 100%; width: 100%; }
+#shadow .shadow-top .words { min-width: 0; }
+#shadow .cast { font-size: clamp(30px, 3.5vw, 56px); }
+#shadow .shadow-it { font-size: clamp(17px, 1.5vw, 23px); margin-bottom: 20px; }
+#shadow .shadow-side { max-width: min(64vw, 940px); margin-top: 40px; }
+#shadow .words h2, #shadow .words p, #shadow .shadow-side p, #shadow .shadow-side li { text-shadow: 0 1px 14px rgba(4, 5, 11, .85); }
+@media (max-width: 900px) {
+  #shadow .shadow-top { grid-template-columns: 1fr; max-width: none; }
+  #shadow .shadow-top .poster--shadow { max-width: 420px; }
+  #shadow .shadow-side { max-width: none; }
+}
