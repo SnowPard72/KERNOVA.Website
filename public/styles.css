@@ -725,13 +725,6 @@ header.site-header .brand:hover .brand-mark { color: var(--k-blue); }
 .shadow .shadow-motto { margin: 0 0 26px; font: italic 17px/1.5 Georgia, serif; color: #baf1f5; }
 .shadow .facts { margin-bottom: 28px; }
 .shadow .cmp-wrap { margin: 0 0 18px; }
-@media (prefers-reduced-motion: no-preference) {
-  .shadow .cast { animation: shadow-drift 9s ease-in-out infinite alternate; }
-}
-@keyframes shadow-drift {
-  from { text-shadow: 0 0 1px #9cebf055, 6px 6px 0 #9cebf014, 12px 12px 0 #9cebf00d, 18px 18px 0 #9cebf008; }
-  to   { text-shadow: 0 0 1px #9cebf055, 14px 14px 0 #9cebf01c, 28px 28px 0 #9cebf011, 42px 42px 0 #9cebf00a; }
-}
 #adattivo .quiet { margin-top: 24px; }
 .poster { margin: 0 0 30px; }
 .poster img { display: block; width: 100%; height: auto; max-width: 520px; margin: 0 auto; border-radius: 18px; border: 1px solid rgba(159,235,241,.25); box-shadow: 0 30px 60px -36px rgba(0,0,0,.9); }
