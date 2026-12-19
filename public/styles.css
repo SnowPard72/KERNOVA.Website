@@ -752,3 +752,5 @@ header.site-header .brand:hover .brand-mark { color: var(--k-blue); }
 #progetto { position: relative; }
 #progetto .wrap.grid { background: transparent; box-shadow: none; }
 #progetto .words h2, #progetto .words p, #progetto .facts p { text-shadow: 0 1px 14px rgba(4, 5, 11, .85); }
+/* 19/12/2026: «Un server, molti agenti» sul margine sinistro, come il testo della hero: a tutta larghezza, senza riquadro, con gli stessi margini laterali */
+#progetto .wrap.grid { max-width: none; margin: 0; padding: 46px clamp(20px, 4.5vw, 80px); border: 0; border-radius: 0; }
