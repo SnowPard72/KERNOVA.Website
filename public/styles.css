@@ -836,3 +836,7 @@ header.site-header .brand:hover .brand-mark { color: var(--k-blue); }
 
 /* owner 20/12: the hero text must not cover the video */
 @media (min-width: 901px) { .hero--video .hero-video { width: 54vw; height: calc(54vw * 9 / 16); right: 0; } }
+/* owner 20/12: in-short items in a column; video left edge more visible */
+.hero--video .runs { flex-direction: column; align-items: flex-start; gap: 12px; }
+.hero--video .runs li span { margin-left: 4px; }
+@media (min-width: 901px) { .hero--video .hero-video { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 92%, transparent 100%), linear-gradient(0deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 92%, transparent 100%), linear-gradient(0deg, transparent 0, #000 12%, #000 88%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; } }
