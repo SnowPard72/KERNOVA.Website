@@ -745,3 +745,6 @@ header.site-header .brand:hover .brand-mark { color: var(--k-blue); }
   .mobile-nav .orb .icon { width: 16px; height: 16px; }
   .mobile-nav .mobile-cta { margin-top: 10px; justify-content: center; }
 }
+/* 19/12/2026: stars hidden while the video plays (app.js sets --skyo from 0 to 1 as the video fades); always shown when there is no video */
+.hero--video:not(.no-video) .sky { opacity: var(--skyo, 0); }
+@media (prefers-reduced-motion: reduce) { .hero--video .sky { opacity: 1; } }

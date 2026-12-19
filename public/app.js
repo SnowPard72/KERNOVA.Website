@@ -32,3 +32,10 @@ make();addEventListener('resize',make);requestAnimationFrame(draw)})();
 const on=()=>{const r=s.getBoundingClientRect(),span=Math.max(1,r.height-innerHeight),p=Math.min(1,Math.max(0,-r.top/span));
 v.style.setProperty('--zoom',(1+.14*p).toFixed(4));v.style.setProperty('--glow',(1+.12*Math.sin(p*Math.PI)).toFixed(4))};
 addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on()})();
+
+// Owner 19/12: while the video plays its own scenes, the stars (and the nebula particles) stay hidden; they come in as the video fades out.
+// Same run and same curve as the cross-fade in nova.js (30% to 56%). With no video (reduced motion, or it cannot play) the stars are always visible.
+(()=>{const s=document.querySelector('.hero.star');if(!s)return;
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const on=()=>{const r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,(80-r.top)/(Math.max(1,r.height-innerHeight)+80)));s.style.setProperty('--skyo',sm(.30,.56,p).toFixed(3))};
+addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on()})();
