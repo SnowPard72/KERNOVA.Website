@@ -72,3 +72,5 @@ for(let i=1;i<=c.t.length;i++){txt.textContent=c.t.slice(0,i);await sleep(c.t[i-
 fresh.classList.add('on');await sleep(400);
 const a3=document.createElement('p');a3.className='ag';msgs.appendChild(a3);await type(a3,chat[3].t,22);await sleep(4200);}};
 const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();play();}},{threshold:.25});io.observe(ide);})();
+/* owner 20/12: on desktop the video's KERNØVA title sits at the same height as the page title */
+(()=>{const v=document.querySelector('.hero--video .hero-video'),h=document.querySelector('.hero h1');if(!v||!h)return;const TITLE=0.153;const al=()=>{if(innerWidth<901){v.style.top='';return}const p=v.offsetParent;if(!p)return;const pb=p.getBoundingClientRect(),hb=h.getBoundingClientRect(),H=v.offsetHeight;v.style.top=Math.round((hb.top+hb.bottom)/2-pb.top-TITLE*H+H/2)+'px'};al();addEventListener('resize',al);addEventListener('load',al);document.fonts&&document.fonts.ready.then(al)})();
