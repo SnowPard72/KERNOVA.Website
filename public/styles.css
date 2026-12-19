@@ -833,3 +833,6 @@ header.site-header .brand:hover .brand-mark { color: var(--k-blue); }
 @media (min-width: 1100px) { #progetto .ide { width: min(1000px, calc(100vw - 2 * clamp(20px, 4.5vw, 80px))); } .ide-body { grid-template-columns: 160px minmax(0, 1.5fr) minmax(0, 1fr); } }
 .ide-body > * { min-width: 0; }
 @media (max-width: 900px) { .ide { font-size: 10.5px; } .ide-pre { overflow-x: auto; } }
+
+/* owner 20/12: the hero text must not cover the video */
+@media (min-width: 901px) { .hero--video .hero-video { width: 54vw; height: calc(54vw * 9 / 16); right: 0; } }
