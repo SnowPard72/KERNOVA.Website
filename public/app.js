@@ -1,7 +1,7 @@
 'use strict';
 const button=document.getElementById('menu');
 const panel=document.getElementById('mobile-nav');
-if(button&&panel){button.addEventListener('click',()=>{const open=!panel.hasAttribute('hidden');if(open){panel.setAttribute('hidden','')}else{panel.removeAttribute('hidden')}button.setAttribute('aria-expanded',String(!open));button.setAttribute('aria-label',open?'Menu':'Chiudi il menu')});for(const a of panel.querySelectorAll('a'))a.addEventListener('click',()=>{panel.setAttribute('hidden','');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Menu')})}
+if(button&&panel){button.addEventListener('click',()=>{const open=!panel.hasAttribute('hidden');if(open){panel.setAttribute('hidden','')}else{panel.removeAttribute('hidden')}button.setAttribute('aria-expanded',String(!open));button.setAttribute('aria-label',open?'Menu':'Close the menu')});for(const a of panel.querySelectorAll('a'))a.addEventListener('click',()=>{panel.setAttribute('hidden','');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Menu')})}
 for(const sw of document.querySelectorAll('.sw')){const t=sw.querySelector('.toggle');if(t)t.addEventListener('click',()=>{const on=sw.classList.toggle('on');t.setAttribute('aria-checked',String(on))})}
 
 // Hero video: if it cannot play (missing file, codec, autoplay refused), the original photograph stays visible.
@@ -39,3 +39,36 @@ addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on()}
 const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
 const on=()=>{const r=(s.querySelector(".story")||s).getBoundingClientRect(),p=Math.min(1,Math.max(0,(80-r.top)/(Math.max(1,r.height-innerHeight)+80)));s.style.setProperty('--skyo',sm(.03,.26,p).toFixed(3))};
 addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on()})();
+
+// 19/12: the request terminal in "How it works" types its lines one by one and lights the matching box of the diagram.
+// It starts when it comes into view and loops; with reduced motion the full text stays still.
+(()=>{const box=document.querySelector('#architettura .term-screen');if(!box||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const nodes=[...document.querySelectorAll('#architettura .node')];
+const lines=[...box.querySelectorAll('.ln')].map(l=>({html:l.innerHTML,text:l.textContent,lit:String(l.dataset.lit).split(',').map(Number)}));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const play=async()=>{for(;;){box.textContent='';
+for(const L of lines){nodes.forEach(n=>n.classList.remove('lit'));L.lit.forEach(i=>nodes[i]&&nodes[i].classList.add('lit'));
+const el=document.createElement('span');el.className='ln';box.appendChild(el);const caret=document.createElement('span');caret.className='caret';
+for(let i=1;i<=L.text.length;i++){el.textContent=L.text.slice(0,i);el.appendChild(caret);await sleep(L.text[i-1]===' '?8:24);}
+el.innerHTML=L.html;await sleep(650);}
+nodes.forEach(n=>n.classList.remove('lit'));await sleep(3200);}};
+const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();play();}},{threshold:.3});io.observe(box);})();
+
+// 19/12: KERNØVA.IDEA preview in "What it is": you type a request, the agent answers step by step,
+// the editor writes the method and the new file appears in the tree; then it starts again. Reduced motion: everything stays still.
+(()=>{const ide=document.querySelector('#progetto .ide');if(!ide||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const pre=ide.querySelector('.ide-pre'),msgs=ide.querySelector('.ide-msgs'),fresh=ide.querySelector('.ide-tree .new');
+const code=[...pre.querySelectorAll('.cl')].map(c=>({n:c.querySelector('em').textContent,t:c.textContent.slice(c.querySelector('em').textContent.length)}));
+const chat=[...msgs.querySelectorAll('p')].map(p=>({c:p.className,t:p.textContent}));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));const caret=()=>{const c=document.createElement('span');c.className='caret';return c};
+const type=async(el,t,ms)=>{const k=caret();for(let i=1;i<=t.length;i++){el.textContent=t.slice(0,i);el.appendChild(k);await sleep(t[i-1]===' '?ms/3:ms);}k.remove();};
+const line=(n,t)=>{const s=document.createElement('span');s.className='cl';const e=document.createElement('em');e.textContent=n;s.append(e,document.createTextNode(t));return s};
+const play=async()=>{for(;;){msgs.textContent='';pre.textContent='';fresh.classList.remove('on');
+const me=document.createElement('p');me.className='me';msgs.appendChild(me);await type(me,chat[0].t,38);await sleep(500);
+const a1=document.createElement('p');a1.className='ag';msgs.appendChild(a1);await type(a1,chat[1].t,18);await sleep(300);
+const a2=document.createElement('p');a2.className='ag';msgs.appendChild(a2);await type(a2,chat[2].t,18);
+for(const c of code){const s=line(c.n,'');pre.appendChild(s);const txt=document.createTextNode('');s.appendChild(txt);const k=caret();s.appendChild(k);
+for(let i=1;i<=c.t.length;i++){txt.textContent=c.t.slice(0,i);await sleep(c.t[i-1]===' '?6:26);}k.remove();}
+fresh.classList.add('on');await sleep(400);
+const a3=document.createElement('p');a3.className='ag';msgs.appendChild(a3);await type(a3,chat[3].t,22);await sleep(4200);}};
+const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();play();}},{threshold:.25});io.observe(ide);})();

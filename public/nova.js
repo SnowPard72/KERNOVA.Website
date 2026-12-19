@@ -21,7 +21,7 @@
     /* owner 24/11: a visible speaker button turns the sound on and off */
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'sound-toggle';
-    const paint = () => { const on = !video.muted; btn.textContent = on ? '🔊 Audio attivo' : '🔇 Attiva audio'; btn.setAttribute('aria-pressed', on); };
+    const paint = () => { const on = !video.muted; btn.textContent = on ? '🔊 Sound on' : '🔇 Turn on sound'; btn.setAttribute('aria-pressed', on); };
     btn.addEventListener('click', e => { e.stopPropagation(); evs.forEach(x => removeEventListener(x, unlock, true));
       if (video.muted) sound(); else video.muted = true; });
     video.addEventListener('volumechange', paint); paint();
