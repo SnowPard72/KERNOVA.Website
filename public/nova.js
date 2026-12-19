@@ -209,10 +209,10 @@
       progress = Math.min(1, Math.max(0, (80 - r.top) / span));
       if (titleO) titleO.style.opacity = (1 - sm(.0, .03, progress)).toFixed(3);
       // site 1 (owner 24/11): the leopard video on top; scrolling, the video fades and the nebula takes its place
-      if (video) { const o = 1 - sm(.30, .56, progress); video.style.opacity = o.toFixed(3); video.volume = o; const sb = document.querySelector(".sound-toggle"); if (sb) sb.hidden = o < .05; }   /* cross-fade from 30% to 56% of the run, slower and earlier (owner 24/11); the sound fades with the picture */
+      if (video) { const o = 1 - sm(.03, .26, progress); video.style.opacity = o.toFixed(3); video.volume = o; const sb = document.querySelector(".sound-toggle"); if (sb) sb.hidden = o < .05; }   /* cross-fade from 30% to 56% of the run, slower and earlier (owner 24/11); the sound fades with the picture */
       /* owner 26/11: phone held upright, the leopard band scrolls away with the page instead of staying under the text */
       if (video) { const up = upright.matches ? Math.max(0, 80 - r.top) : 0; video.style.transform = up ? `translateY(${-up}px)` : ""; }
-      if (progress > .30 && growStart < 0) growStart = performance.now();
+      if (progress > .03 && growStart < 0) growStart = performance.now();
     };
 
     let visible = true, raf = 0;
@@ -244,8 +244,8 @@
       const target = Math.max(1, ((1 - sx) * aspect * dist / fl) / Math.max(.01, rMax));
       const gt = growStart < 0 ? 0 : Math.min(1, (now - growStart) / 16000), ease = 1 - Math.pow(1 - gt, 3);
       gl.uniform1f(U.uGrow, 1 + (target - 1) * ease);
-      const turn = sm(.30, 1, progress);   // turns as soon as the galaxy appears, as in site2
-      gl.uniform1f(U.uNebAlpha, sm(.30, .56, progress));
+      const turn = sm(.03, 1, progress);   // turns as soon as the galaxy appears, as in site2
+      gl.uniform1f(U.uNebAlpha, sm(.03, .26, progress));
       gl.uniform1f(U.uTilt, turn * .62);     // about 35 degrees forward (slower turn, owner 24/11)
       gl.uniform1f(U.uTurn, turn * -.5);     // and about 30 degrees sideways
       gl.uniform2f(U.uShift, sx, sy);
